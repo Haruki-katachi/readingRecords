@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36">
+  <diagram name="ページ1" id="qXP-Msd53iOOJ0rB2Mf2">
+    <mxGraphModel dx="860" dy="431" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7UB20aJxZe9brQuTlmbb-1" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=40;" value="アカウント登録" vertex="1">
+          <mxGeometry height="320" width="280" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-6" parent="7UB20aJxZe9brQuTlmbb-1" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="280" width="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-7" parent="7UB20aJxZe9brQuTlmbb-1" style="rounded=0;whiteSpace=wrap;html=1;fontColor=#FF0000;" value="このメールアドレスは登録されています" vertex="1">
+          <mxGeometry height="40" width="260" x="10" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-8" parent="7UB20aJxZe9brQuTlmbb-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;" value="メールアドレス" vertex="1">
+          <mxGeometry height="40" width="260" x="10" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-9" parent="7UB20aJxZe9brQuTlmbb-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;" value="パスワード" vertex="1">
+          <mxGeometry height="40" width="260" x="10" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-10" parent="7UB20aJxZe9brQuTlmbb-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;" value="ニックネーム" vertex="1">
+          <mxGeometry height="40" width="260" x="10" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="7UB20aJxZe9brQuTlmbb-11" parent="7UB20aJxZe9brQuTlmbb-1" style="whiteSpace=wrap;html=1;" value="登録" vertex="1">
+          <mxGeometry height="40" width="80" x="100" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ax29Z3FAO7ID_LhnM9p1-1" parent="7UB20aJxZe9brQuTlmbb-1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#3333FF;" value="ログインへ" vertex="1">
+          <mxGeometry height="30" width="80" x="100" y="290" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	th:with="pageTitle=${readingRecordForm.isNew} ? '記録登録' : '記録修正'">
+<head th:replace="~{fragment/head :: head(${pageTitle})}">
+
+</head>
+<body>
+	<div th:replace="~{fragment/navbar :: login-navbar}"></div>
+	<div class="container-md">
+		<h1 th:text="${pageTitle}"></h1>
+		<div class="row">
+			<div class="col-md">
+				<form th:object="${readingRecordForm}" th:action="${readingRecordForm.isNew} ? @{/register} : @{/update}" method="post">
+					<div th:unless="*{isNew}">
+						<input type="hidden" th:field="*{id}">
+					</div>
+					<input type="hidden" th:field="*{accountId}">
+					<div class="mb-3">
+						<label for="title" class="form-label">タイトル</label>
+						<input type="text" th:field="*{title}" class="form-control"
+							th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'">
+						<div class="invalid-feedback" th:if="${#fields.hasErrors('title')}"
+							th:errors="*{title}">
+							エラーメッセージ
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="readDate">読んだ日付</label>
+						<input type="date" th:field="*{readDate}" class="form-control"
+							th:classappend="${#fields.hasErrors('readDate')} ? 'is-invalid'">
+						<div class="invalid-feedback" th:if="${#fields.hasErrors('readDate')}"
+							th:errors="*{readDate}">
+							エラーメッセージ
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="bookmark" class="form-label">しおり</label>
+						<input type="number" th:field="*{bookmark}" class="form-control"
+							th:classappend="${#fields.hasErrors('bookmark')} ? 'is-invalid'">
+						<div class="invalid-feedback" th:if="${#fields.hasErrors('bookmark')}"
+							th:errors="*{bookmark}">
+							エラーメッセージ
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="freeText" class="form-label">自由記録</label>
+						<textarea th:field="*{freeText}" class="form-control" rows="3"
+							th:classappend="${#fields.hasErrors('freeText')} ? 'is-invalid'"></textarea>
+						<div class="invalid-feedback" th:if="${#fields.hasErrors('freeText')}"
+							th:errors="*{freeText}">
+							エラーメッセージ
+						</div>
+					</div>
+					<button type="submit" th:if="*{isNew}" class="btn btn-outline-success mb-3">登録</button>
+					<button type="submit" th:unless="*{isNew}" class="btn btn-outline-success mb-3">更新</button>
+				</form>
+				<a th:if="${readingRecordForm.isNew}" th:href="@{/}">戻る</a>
+				<a th:unless="*{readingRecordForm.isNew}" th:href="@{/detail/{id}(id=${readingRecordForm.id})}">戻る</a>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

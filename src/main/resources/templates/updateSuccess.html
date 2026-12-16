@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragment/head :: head('更新成功')}">
+
+</head>
+<body>
+	<div th:replace="~{fragment/navbar :: nonlogin-navbar}"></div>
+	<div class="row">
+		<div class="col-md-3"></div>
+		<div class="col-md-6">
+			<div class="card my-3">
+				<div class="card-header">更新成功</div>
+				<div class="card-body">
+					<div class="alert alert-success" role="alert">更新しました</div>
+					<form th:action="@{/logout}" method="post">
+						<div class="text-center">
+							<button type="submit" class="btn btn-outline-success">ログアウト</button>
+						</div>
+					</form>		
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

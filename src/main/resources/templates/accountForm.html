@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	th:with="pageTitle=${accountForm.isNew} ? 'アカウント登録' : 'アカウント修正'">
+<head th:replace="~{fragment/head :: head(${pageTitle})}">
+	
+</head>
+<body>
+	<div th:replace="~{fragment/navbar :: nonlogin-navbar}" sec:authorize="isAnonymous()"></div>
+	<div th:replace="~{fragment/navbar :: login-navbar}" sec:authorize="isAuthenticated()"></div>
+	<div class="container-md">
+		<div class="row">
+			<div class="col-md-3"></div>
+			<div class="col-md-6">
+				<div class="card my-3">
+					<div class="card-header" th:text="${pageTitle}">タイトル</div>
+					<div class="card-body">
+						<th:block th:if="${error != null}">
+							<div class="alert alert-danger" th:text="${error}">エラーメッセージ</div>
+						</th:block>
+						<form th:object="${accountForm}" th:action="${accountForm.isNew} ? @{/account-register} : @{/update-account}" method="post">
+							<div th:unless="*{isNew}">
+								<input type="hidden" th:field="*{id}">
+							</div>
+							<div class="mb-3">
+								<label for="email" class="form-label">E-mailアドレス</label>
+								<input type="text" th:field="*{email}" class="form-control" 
+									th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+								<div class="invalid-feedback" th:if="${#fields.hasErrors('email')}"
+									th:errors="*{email}">
+									エラーメッセージ
+								</div>
+							</div>
+							<div class="mb-3" th:unless="*{isNew}">
+								<label for="oldPassword" class="form-label">現在のパスワード</label>
+								<input type="password" th:field="*{oldPassword}" class="form-control"
+									th:classappend="${#fields.hasErrors('oldPassword')} ? 'is-invalid'">
+								<div class="invalid-feedback" th:if="${#fields.hasErrors('oldPassword')}"
+									th:errors="*{oldPassword}">
+									エラーメッセージ
+								</div>
+							</div>
+							<div class="mb-3">
+								<label for="newPassword" class="form-label" th:if="*{isNew}">パスワード</label>
+								<label for="newPassword" class="form-label" th:unless="*{isNew}">新しいパスワード(未入力で変更なし)</label>
+								<input type="password" th:field="*{newPassword}" class="form-control"
+									th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'">
+								<div class="invalid-feedback" th:if="${#fields.hasErrors('newPassword')}"
+									th:errors="*{newPassword}">
+									エラーメッセージ
+								</div>
+							</div>
+							<div class="mb-3">
+								<label for="name" class="form-label">ニックネーム</label>
+								<input type="text" th:field="*{name}" class="form-control"
+									th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+								<div class="invalid-feedback" th:if="${#fields.hasErrors('name')}"
+									th:errors="*{name}">
+									エラーメッセージ
+								</div>
+							</div>
+							<button type="submit" th:if="*{isNew}" class="btn btn-outline-success mb-3">作成</button>
+							<button type="submit" th:unless="*{isNew}" class="btn btn-outline-success mb-3">更新</button>
+						</form>
+						<a th:if="${accountForm.isNew}" th:href="@{/login}">ログインへ</a>
+						<a th:unless="${accountForm.isNew}" th:href="@{/}">戻る</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3"></div>
+		</div>
+	</div>
+</body>
+</html>

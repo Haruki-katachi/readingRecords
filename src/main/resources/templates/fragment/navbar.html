@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://thymeleaf.org/extras/spring-security">
+	<body>
+		<nav th:fragment="nonlogin-navbar" class="navbar navbar-light bg-light">
+			<div class="container-fluid">
+				<span class="navbar-brand h1">読書記録アプリ</span>
+			</div>
+		</nav>
+		<nav th:fragment="login-navbar" class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand h1" th:href="@{/}">読書記録アプリ</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/}">記録一覧</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/register}">記録登録</a>
+						</li>
+					</ul>
+					<span class="navbar-text">
+						ようこそ、<a th:href="@{/edit-account}" sec:authentication="principal.account.name">〇〇</a>さん
+					</span>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit" class="btn btn-outline-primary">ログアウト</button>
+					</form>
+				</div>
+			</div>
+		</nav>
+	</body>
+</html>

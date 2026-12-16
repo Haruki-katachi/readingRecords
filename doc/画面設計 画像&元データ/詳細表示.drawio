@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ページ-1" id="j-McTsuHGJPjd3uG61M-">
+    <mxGraphModel dx="753" dy="461" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-1" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="詳細表示画面" vertex="1">
+          <mxGeometry height="250" width="440" x="160" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-2" parent="hmZfSsnLLo0OnZKbCTDr-1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="220" width="440" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-3" parent="hmZfSsnLLo0OnZKbCTDr-1" style="rounded=0;whiteSpace=wrap;html=1;" value="修正" vertex="1">
+          <mxGeometry height="30" width="60" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-4" parent="hmZfSsnLLo0OnZKbCTDr-1" style="rounded=0;whiteSpace=wrap;html=1;direction=west;" value="削除" vertex="1">
+          <mxGeometry height="30" width="60" x="370" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-5" parent="hmZfSsnLLo0OnZKbCTDr-1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="160" width="340" x="50" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-6" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="タイトル" vertex="1">
+          <mxGeometry height="30" width="80" x="60" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-7" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="〇〇" vertex="1">
+          <mxGeometry height="30" width="80" x="140" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-8" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="読んだ日" vertex="1">
+          <mxGeometry height="30" width="80" x="60" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="hmZfSsnLLo0OnZKbCTDr-9" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="〇〇〇〇/〇〇/〇〇" vertex="1">
+          <mxGeometry height="30" width="120" x="130" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="_eSZBkhaLEtoH6wiLM5j-1" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="しおり" vertex="1">
+          <mxGeometry height="30" width="80" x="60" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="_eSZBkhaLEtoH6wiLM5j-2" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="〇〇ページ" vertex="1">
+          <mxGeometry height="30" width="80" x="140" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="_eSZBkhaLEtoH6wiLM5j-3" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="自由記述" vertex="1">
+          <mxGeometry height="30" width="80" x="60" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="_eSZBkhaLEtoH6wiLM5j-4" parent="hmZfSsnLLo0OnZKbCTDr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="〇〇〇〇〇〇" vertex="1">
+          <mxGeometry height="30" width="140" x="130" y="175" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

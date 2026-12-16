@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.readingRecords.repository.ReadingRecordMapper">
+	<select id="selectByAccountId" resultType="com.example.readingRecords.entity.ReadingRecord">
+		SELECT
+		id, account_id AS accountId, title, read_date AS readDate, bookmark, free_text AS freeText, is_deleted AS isDeleted, created_at AS createdAt, updated_at AS updatedAt
+		FROM reading_records
+		WHERE
+		account_id=#{accountId} AND is_deleted=0 ORDER BY read_date DESC
+	</select>
+	
+	<select id="selectByAccountIdAndSearchParam" resultType="com.example.readingRecords.entity.ReadingRecord">
+		SELECT
+		id, account_id AS accountId, title, read_date AS readDate, bookmark, free_text AS freeText, is_deleted AS isDeleted, created_at AS createdAt, updated_at AS updatedAt
+		FROM reading_records
+		<where>
+			account_id=#{accountId}
+			AND is_deleted = 0
+			<if test="readDate != null">
+				AND read_date=#{readDate}
+			</if>
+			<if  test="titleKeywords != null and titleKeywords.size() > 0">
+				<foreach collection="titleKeywords" item="keyword" separator=" ">
+					AND title LIKE #{keyword}
+				</foreach>
+			</if>
+		</where>
+		ORDER BY read_date DESC
+	</select>
+	
+	<select id="selectById" resultType="com.example.readingRecords.entity.ReadingRecord">
+		SELECT
+		id, account_id AS accountId, title, read_date AS readDate, bookmark, free_text AS freeText, is_deleted AS isDeleted, created_at AS createdAt, updated_at AS updatedAt
+		FROM reading_records
+		WHERE
+		id=#{id} AND is_deleted=0
+	</select>
+	
+	<insert id="insert" useGeneratedKeys="true" keyProperty="id">
+		INSERT INTO reading_records (account_id, title, read_date, bookmark, free_text)
+		VALUES
+		(#{accountId}, #{title}, #{readDate}, #{bookmark}, #{freeText})
+	</insert>
+	
+	<update id="update">
+		UPDATE reading_records
+		SET
+		account_id=#{accountId}, title=#{title}, read_date=#{readDate}, bookmark=#{bookmark}, free_text=#{freeText}
+		WHERE
+		id=#{id}
+	</update>
+	
+	<update id="updateByIsDeleted">
+		UPDATE reading_records
+		SET
+		is_deleted=1
+		WHERE
+		id=#{id}
+	</update>
+</mapper>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragment/head :: head('記録詳細')}">
+
+</head>
+<body>
+	<div th:replace="~{fragment/navbar :: login-navbar}"></div>
+	<div class="container-md">
+		<div class="d-flex justify-content-end gap-2">
+			<a th:href="@{/edit/{id}(id=${readingRecord.id})}" class="btn btn-outline-primary">修正</a>
+			<button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">削除</button>
+		</div>
+		<table class="table">
+			<tr>
+				<th>タイトル</th>
+				<td th:text="${readingRecord.title}"></td>
+			</tr>
+			<tr>
+				<th>読んだ日付</th>
+				<td th:text="${#temporals.format(readingRecord.readDate, 'yyyy年MM月dd日')}"></td>
+			</tr>
+			<tr>
+				<th>しおり</th>
+				<td th:text="${readingRecord.bookmark}"></td>
+			</tr>
+		</table>
+		<p style="white-space: pre-wrap;" th:text="${readingRecord.freeText}"></p>
+	</div>
+	<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="deleteModalLabel">削除の確認</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					本当にこの記録を削除しますか
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">キャンセル</button>
+					<form th:action="@{/delete}" method="post">
+						<input type="hidden" name="id" th:value="${readingRecord.id}">
+						<button type="submit" class="btn btn-outline-danger">削除</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragment/head :: head('読書記録アプリ')}"></head>
+<body>
+	<div th:replace="~{fragment/navbar :: login-navbar}" sec:authorize="isAuthenticated()"></div>
+	<div class="container-md">
+		<form th:action="@{/}" th:object="${searchForm}" method="get">
+			<div class="row">
+				<div class="col-auto">
+					絞り込み：
+				</div>
+				<div class="col-auto">
+					<label for="titleKeyword" class="form-label">タイトル検索</label>
+				</div>
+				<div class="col-auto">
+					<input type="text" th:field="*{titleKeyword}" class="form-control">
+				</div>
+				<div class="col-auto">
+					<label for="date" class="form-label">日付</label>
+				</div>
+				<div class="col-auto">
+					<input type="date" th:field="*{date}" class="form-control">
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-outline-success">決定</button>
+				</div>
+				<div class="col-auto">
+					<a class="btn btn-outline-danger" th:href="@{/}">解除</a>
+				</div>
+			</div>
+		</form>
+		<div th:if="${message != null}">
+			<div th:text="${message}" class="alert alert-success" role="alert">メッセージ</div>
+		</div>
+		<div th:if="${error != null}">
+			<div th:text="${error}" class="alert alert-danger" role="alert">メッセージ</div>
+		</div>
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">タイトル</th>
+					<th scope="col">読んだ日付</th>
+					<th scope="col">しおり</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="readingRecord : ${readingRecords}" class="position-relative">
+					<td><a th:text="${readingRecord.title}" th:href="@{/detail/{id}(id=${readingRecord.id})}" class="stretched-link">タイトル</a></td>
+					<td th:text="${#temporals.format(readingRecord.readDate, 'yyyy年MM月dd日')}">読んだ日付</td>
+					<td th:text="${readingRecord.bookmark}">しおり</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>
