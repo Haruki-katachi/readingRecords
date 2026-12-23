@@ -52,3 +52,5 @@ jdbc:h2:~/readingRecords
 ```
 
 6. eclipseのbootダッシュボードからプロジェクトを右クリックで選択して実行
+
+7. http://localhost:8080 にブラウザで接続
