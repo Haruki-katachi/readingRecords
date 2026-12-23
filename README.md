@@ -4,10 +4,10 @@
 
 - スクリーンショット：  
   トップ画面  
-  [img1](./doc/screenshot/img1.png)
+  ![img1](./doc/screenshot/img1.png)
 
   詳細表示画面  
-   [img2](./doc/screenshot/img2.png)
+   ![img2](./doc/screenshot/img2.png)
 
 ## 開発背景・目的
 
